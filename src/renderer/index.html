@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src http: https: ws: wss:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="nav-buttons">
+      <button id="back" title="后退">‹</button><button id="forward" title="前进">›</button><button id="reload" title="刷新">↻</button>
+    </div>
+    <form id="navigate-form" class="address-form"><input id="address" autocomplete="off" placeholder="输入网址，例如 https://www.zhihu.com" /><button>打开</button></form>
+    <button id="settings-button" class="secondary">连接设置</button>
+  </header>
+  <section id="settings" class="settings hidden">
+    <label>服务端地址 <input id="server" value="http://127.0.0.1:8787" /></label>
+    <label>访问令牌 <input id="token" type="password" placeholder="BROWSER_API_TOKEN" /></label>
+    <label>Profile <input id="profile" value="default" autocomplete="username" /></label>
+    <button id="connect">连接</button>
+    <p>同一个 Profile 名称会映射到服务端同一个浏览器状态。请只在可信网络中使用访问令牌。</p>
+  </section>
+  <main id="viewport-wrap"><canvas id="viewport" tabindex="0" aria-label="远程浏览器页面"></canvas><textarea id="ime-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true"></textarea><div id="empty">填写连接设置后点击“连接”</div></main>
+  <footer><span id="status">未连接</span><span id="page-title"></span></footer>
+  <script src="renderer.js"></script>
+</body>
+</html>
